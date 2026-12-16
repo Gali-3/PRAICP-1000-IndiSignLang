@@ -1,250 +1,221 @@
-# Indian Sign Language (ISL) Alphabet Recognition
-
-A computer vision and machine learning project that recognizes isolated Indian Sign Language alphabet hand gestures from static images.
+﻿# Indian Sign Language (ISL) Alphabet Recognition
 
 ## Project Overview
 
-This project implements an image classification pipeline for recognizing 24 ISL alphabet classes using image preprocessing, Histogram of Oriented Gradients (HOG) feature extraction, and a NumPy-based multiclass logistic regression classifier.
+This project develops an image-based Indian Sign Language (ISL) alphabet recognition system using image preprocessing, Histogram of Oriented Gradients (HOG) feature extraction, and multiclass Logistic Regression.
 
-The implementation emphasizes reproducible data preparation, independent model evaluation, automated testing, and a command-line prediction interface.
+The system recognizes **24 available alphabet classes** from A to Y, excluding J and Z.
+
+The project demonstrates a machine-learning workflow covering image preprocessing, feature engineering, model training, evaluation, and image prediction.
 
 ## Dataset
 
-- **Dataset:** DataMites Indian Sign Language Recognition dataset
-- **Total valid images:** 4,972
-- **Classes:** 24
-- **Included classes:** A?I and K?Y
-- **Excluded letters:** J and Z
-- **Corrupt images:** 0
+- Total valid images: **4,972**
+- Number of classes: **24**
+- Image dimensions: **64 × 64**
+- Image format: grayscale
+- Classes: A–I and K–Y
+- Corrupt or invalid images: 0
 
-Dataset source: [DataMites ISL project dataset](https://d3ilbtxij3aepc.cloudfront.net/projects/AI-Capstone-Projects/PRAICP-1000-IndiSignLang.zip)
+J and Z are excluded from this dataset because they require movement-based recognition.
 
-The dataset is divided into training, validation, and test subsets using a reproducible stratified per-class split.
+### Dataset Split
 
-| Split | Images | Percentage |
-|---|---:|---:|
-| Training | 3,469 | 70% approximately |
-| Validation | 736 | 15% approximately |
-| Testing | 767 | 15% approximately |
-| **Total** | **4,972** | **100%** |
+| Dataset | Images |
+|---|---:|
+| Training | 3,469 |
+| Validation | 736 |
+| Testing | 767 |
+| **Total** | **4,972** |
+
+The dataset is divided into training, validation, and testing subsets.
 
 ## Model Performance
 
 The final model was evaluated on the held-out test dataset.
 
-| Evaluation metric | Result |
+| Evaluation Metric | Result |
 |---|---:|
-| Test accuracy | **95.96%** |
-| Macro precision | 96.43% |
-| Macro recall | 96.38% |
-| Macro F1-score | 96.35% |
-| Weighted F1-score | 95.92% |
-| Correct predictions | 736 |
-| Incorrect predictions | 31 |
-| Test samples | 767 |
+| Test Accuracy | **95.96%** |
+| Macro Precision | 96.43% |
+| Macro Recall | 96.38% |
+| Macro F1-Score | 96.35% |
+| Weighted F1-Score | 95.92% |
+| Correct Predictions | 736 |
+| Incorrect Predictions | 31 |
 
-These results describe performance on this dataset's held-out test split. They do not guarantee the same performance on images captured in different environments.
+These results represent performance on the project's held-out test split. They do not guarantee equivalent performance with unseen users or real-world camera conditions.
 
 ## Technical Pipeline
 
-1. **Image preprocessing**
-   - Convert images to grayscale.
-   - Preserve aspect ratio during resizing.
-   - Resize and pad images to 64 ? 64 pixels.
-   - Use LANCZOS interpolation.
+### 1. Image Preprocessing
 
-2. **Feature extraction**
-   - Implement Histogram of Oriented Gradients using NumPy.
-   - Cell size: 8 ? 8 pixels.
-   - Orientation bins: 9.
-   - Block size: 2 ? 2 cells.
-   - L2-Hys block normalization.
-   - Extract 1,764 features per image.
+- Load input images.
+- Convert images to grayscale.
+- Resize images to 64 × 64 pixels.
+- Prepare images for feature extraction.
 
-3. **Model training**
-   - Multiclass logistic regression implemented using NumPy.
-   - Adam optimizer.
-   - Mini-batch training.
-   - Training-set feature standardization.
-   - Validation-based early stopping.
+### 2. Feature Extraction
 
-4. **Model evaluation**
-   - Accuracy.
-   - Macro precision, recall and F1-score.
-   - Weighted F1-score.
-   - Per-class metrics.
-   - Confusion matrix.
+Custom NumPy-based Histogram of Oriented Gradients (HOG) feature extraction is used.
 
-5. **Image prediction**
-   - Load a static image.
-   - Apply the same preprocessing and HOG extraction.
-   - Load the saved model parameters.
-   - Display the predicted alphabet and top three model scores.
+Configuration:
+
+- Cell size: 8 × 8 pixels
+- Orientation bins: 9
+- Block size: 2 × 2 cells
+- Feature vector length: 1,764
+
+### 3. Model Training
+
+A multiclass Logistic Regression classifier is implemented using NumPy.
+
+The training workflow includes:
+
+- Training-only feature standardization.
+- Mini-batch optimization.
+- Adam optimizer.
+- Validation-based early stopping.
+
+### 4. Model Evaluation
+
+The trained model is evaluated using:
+
+- Accuracy
+- Macro precision
+- Macro recall
+- Macro F1-score
+- Weighted F1-score
+- Confusion matrix
+
+## Confusion Matrix
+
+The confusion matrix below presents the classification results across the 24 alphabet classes on the held-out test dataset.
+
+![Indian Sign Language Confusion Matrix](reports/figures/confusion_matrix.png)
 
 ## Technology Stack
 
 - Python
 - NumPy
-- Pandas
 - Pillow
+- Pandas
 - Matplotlib
-- Python unittest
-
-The feature extraction and classification implementation uses NumPy rather than Scikit-learn or a deep learning framework.
+- Machine Learning
+- Image Processing
+- Histogram of Oriented Gradients (HOG)
+- Multiclass Logistic Regression
 
 ## Project Structure
 
-`	ext
+```text
 PRAICP-1000-IndiSignLang/
-?
-??? artifacts/
-?   ??? class_names.json
-?   ??? processed_dataset.npz
-?   ??? hog_features.npz
-?   ??? training_report.json
-?
-??? data/
-?   ??? raw/
-?       ??? Data/
-?
-??? docs/
-?
-??? logs/
-?
-??? models/
-?   ??? isl_logistic_regression.npz
-?
-??? reports/
-?   ??? figures/
-?   ?   ??? confusion_matrix.png
-?   ??? dataset_metadata.csv
-?   ??? evaluation_metrics.json
-?   ??? per_class_metrics.csv
-?   ??? confusion_matrix.csv
-?
-??? src/
-?   ??? config.py
-?   ??? predict.py
-?   ??? preprocessing/
-?   ?   ??? prepare_dataset.py
-?   ??? features/
-?   ?   ??? hog_extractor.py
-?   ?   ??? build_features.py
-?   ??? models/
-?   ?   ??? train_model.py
-?   ??? evaluation/
-?       ??? evaluate_model.py
-?
-??? tests/
-    ??? test_pipeline.py
-`
+│
+├── artifacts/
+├── data/
+│   └── raw/
+│
+├── docs/
+├── logs/
+├── models/
+│
+├── reports/
+│   ├── figures/
+│   │   └── confusion_matrix.png
+│   └── PROJECT_REPORT.md
+│
+├── src/
+│   ├── preprocessing/
+│   ├── features/
+│   ├── models/
+│   ├── evaluation/
+│   └── utils/
+│
+├── tests/
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
+```
 
-## Setup
+## Environment Setup
 
-Python and the required packages must be installed.
+The project was developed and tested using Python on Windows.
 
-Clone the repository and open its project directory:
+Create and activate a virtual environment if setting up a fresh copy:
 
-`ash
-git clone https://github.com/Gali-3/PRAICP-1000-IndiSignLang.git
-cd PRAICP-1000-IndiSignLang
-`
-
-Create and activate a virtual environment on Windows:
-
-`powershell
+```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-`
+```
 
-Install dependencies:
+Install the project dependencies:
 
-`powershell
-python -m pip install -r requirements.txt
-`
+```powershell
+pip install -r requirements.txt
+```
 
-Download and extract the dataset into:
+## Automated Tests
 
-`	ext
-data/raw/Data/
-`
+Run the automated tests from the project root:
 
-The extracted directory must contain one folder per alphabet class.
-
-## Run the Pipeline
-
-Prepare the dataset:
-
-`powershell
-python -m src.preprocessing.prepare_dataset
-`
-
-Extract HOG features:
-
-`powershell
-python -m src.features.build_features
-`
-
-Train the classifier:
-
-`powershell
-python -m src.models.train_model
-`
-
-Evaluate the trained model:
-
-`powershell
-python -m src.evaluation.evaluate_model
-`
-
-## Predict an Image
-
-After training, run:
-
-`powershell
-python -m src.predict "path/to/hand_sign_image.jpg"
-`
-
-Example on Windows:
-
-`powershell
-python -m src.predict ".\data\raw\Data\A\001.jpg"
-`
-
-The program displays the predicted alphabet and the three highest softmax scores.
-
-**Note:** Softmax scores are model outputs and are not calibrated probabilities.
-
-## Run Automated Tests
-
-`powershell
+```powershell
 python -m unittest discover -s tests -v
-`
+```
 
-The current automated test suite contains five tests covering image preprocessing, HOG feature extraction, invalid input dimensions, class mapping, and saved model dimensions.
+The project test suite covers:
+
+- Class mapping
+- HOG feature shape
+- Invalid HOG dimensions
+- Image preprocessing
+- Saved model dimensions
+
+## Code Validation
+
+Compile the source and test modules:
+
+```powershell
+python -m compileall -q src tests
+```
+
+Check the prediction module's available command-line options:
+
+```powershell
+python -m src.predict --help
+```
 
 ## Limitations and Future Scope
 
-- The current implementation recognizes isolated static alphabet gestures.
-- It does not recognize continuous sign-language sequences.
-- It does not translate complete sentences.
-- Real-time webcam recognition has not been implemented or evaluated.
-- Performance may vary with lighting, camera quality, backgrounds, hand orientation, and unseen users.
-- The current 24-class dataset does not include J and Z.
+- The current model recognizes static alphabet images.
+- J and Z are not included because they involve movement.
+- Performance may vary with lighting, background, hand orientation, and camera quality.
+- The current evaluation uses a held-out dataset split and does not establish real-world generalization.
 
-Potential future improvements include testing on independent user-captured images, webcam-based recognition, temporal gesture recognition, and broader dataset evaluation.
+Possible future improvements include:
+
+- Dynamic gesture recognition for J and Z.
+- Real-time webcam recognition.
+- Evaluation using images from unseen signers.
+- Deep-learning-based model comparisons.
+- Deployment through a user-friendly application.
 
 ## Responsible Use
 
-This project is an educational machine learning prototype. It is not a replacement for qualified sign-language interpreters or a validated accessibility communication system.
+This project is an educational machine-learning prototype.
+
+It is not a replacement for qualified sign-language interpreters or professional communication support. Predictions should be treated as model outputs and verified where accuracy is important.
 
 ## Author
 
 **Siva Narayana Gali**
 
-- GitHub: [Gali-3](https://github.com/Gali-3)
-- LinkedIn: [Siva Narayana Gali](https://www.linkedin.com/in/siva-narayana-gali/)
+GitHub: https://github.com/Gali-3
 
----
+## Project Information
 
-*Developed as an Indian Sign Language Recognition machine learning project.*
+**Project ID:** PRAICP-1000
+
+**Project:** Indian Sign Language Alphabet Recognition
+
+**Approach:** Image Processing, HOG Feature Extraction, and Multiclass Logistic Regression
