@@ -24,3 +24,9 @@ logs/*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local backup
+README_backup_before_repair.md
+
+# Nested duplicate project
+/PRAICP-1000-IndiSignLang/
