@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Dataset: do not publish downloaded raw data
+data/raw/
+data/*.zip
+
+# Generated arrays and trained binary model
+artifacts/*.npz
+models/*.npz
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db

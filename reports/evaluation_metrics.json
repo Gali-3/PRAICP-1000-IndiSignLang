@@ -1,0 +1,14 @@
+{
+    "evaluation_type": "Final holdout test evaluation",
+    "model": "Multiclass Logistic Regression",
+    "feature_extractor": "NumPy HOG",
+    "test_samples": 767,
+    "class_count": 24,
+    "accuracy": 0.9595827900912647,
+    "macro_precision": 0.9642806205282017,
+    "macro_recall": 0.9638493018427229,
+    "macro_f1_score": 0.9634561861868353,
+    "weighted_f1_score": 0.9591511632743503,
+    "correct_predictions": 736,
+    "incorrect_predictions": 31
+}

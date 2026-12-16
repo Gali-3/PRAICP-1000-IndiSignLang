@@ -1,0 +1,42 @@
+{
+    "total_valid_images": 4972,
+    "number_of_classes": 24,
+    "image_shape": [
+        64,
+        64,
+        1
+    ],
+    "random_seed": 42,
+    "split_counts": {
+        "train": 3469,
+        "validation": 736,
+        "test": 767
+    },
+    "class_distribution": {
+        "A": 242,
+        "B": 259,
+        "C": 247,
+        "D": 147,
+        "E": 243,
+        "F": 226,
+        "G": 241,
+        "H": 116,
+        "I": 179,
+        "K": 245,
+        "L": 182,
+        "M": 235,
+        "N": 237,
+        "O": 229,
+        "P": 234,
+        "Q": 216,
+        "R": 211,
+        "S": 229,
+        "T": 216,
+        "U": 135,
+        "V": 122,
+        "W": 128,
+        "X": 202,
+        "Y": 251
+    },
+    "corrupt_image_count": 0
+}

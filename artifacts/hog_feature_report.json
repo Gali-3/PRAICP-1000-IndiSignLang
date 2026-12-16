@@ -1,0 +1,32 @@
+{
+    "feature_extraction": "Histogram of Oriented Gradients",
+    "implementation": "NumPy",
+    "image_dimensions": [
+        64,
+        64
+    ],
+    "cell_size": 8,
+    "orientation_bins": 9,
+    "block_cells": 2,
+    "batch_size": 64,
+    "feature_count_per_image": 1764,
+    "training_images": 3469,
+    "validation_images": 736,
+    "test_images": 767,
+    "training_feature_shape": [
+        3469,
+        1764
+    ],
+    "validation_feature_shape": [
+        736,
+        1764
+    ],
+    "test_feature_shape": [
+        767,
+        1764
+    ],
+    "data_type": "float32",
+    "all_features_finite": true,
+    "execution_time_seconds": 3.27,
+    "output_file": "D:\\PRAICP-1000-IndiSignLang\\artifacts\\hog_features.npz"
+}

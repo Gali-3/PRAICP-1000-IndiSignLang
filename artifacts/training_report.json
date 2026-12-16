@@ -1,0 +1,80 @@
+{
+    "model": "Multiclass Logistic Regression",
+    "optimizer": "Adam",
+    "feature_extractor": "NumPy HOG",
+    "training_samples": 3469,
+    "validation_samples": 736,
+    "feature_count": 1764,
+    "class_count": 24,
+    "learning_rate": 0.1,
+    "l2_regularization": 0.001,
+    "maximum_epochs": 500,
+    "epochs_completed": 15,
+    "best_epoch": 3,
+    "best_validation_loss": 2.473595269680023,
+    "early_stopping_patience": 12,
+    "execution_time_seconds": 1.77,
+    "training_history": [
+        {
+            "epoch": 1,
+            "validation_loss": 4.181517501354217
+        },
+        {
+            "epoch": 2,
+            "validation_loss": 3.0877341108322143
+        },
+        {
+            "epoch": 3,
+            "validation_loss": 2.473595269680023
+        },
+        {
+            "epoch": 4,
+            "validation_loss": 3.313902141094208
+        },
+        {
+            "epoch": 5,
+            "validation_loss": 3.611290534257889
+        },
+        {
+            "epoch": 6,
+            "validation_loss": 3.2201051652431487
+        },
+        {
+            "epoch": 7,
+            "validation_loss": 2.6687303109169007
+        },
+        {
+            "epoch": 8,
+            "validation_loss": 2.757470744609833
+        },
+        {
+            "epoch": 9,
+            "validation_loss": 4.446502572059631
+        },
+        {
+            "epoch": 10,
+            "validation_loss": 4.469833605527878
+        },
+        {
+            "epoch": 11,
+            "validation_loss": 3.7711251187324524
+        },
+        {
+            "epoch": 12,
+            "validation_loss": 4.851972757339478
+        },
+        {
+            "epoch": 13,
+            "validation_loss": 3.9846680552959444
+        },
+        {
+            "epoch": 14,
+            "validation_loss": 3.304937506198883
+        },
+        {
+            "epoch": 15,
+            "validation_loss": 3.184569128036499
+        }
+    ],
+    "model_file": "D:\\PRAICP-1000-IndiSignLang\\models\\isl_logistic_regression.npz"
+}
